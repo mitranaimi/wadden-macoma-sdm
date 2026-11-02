@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;width:1600px;font:20px/1.4 system-ui,"DejaVu Sans",sans-serif;color:#1d2733;background:#fff}
+.top{background:#12324a;color:#fff;padding:28px 44px}.top h1{margin:0;font-size:42px}.top p{margin:6px 0 0;font-size:22px;color:#bcd3e4}
+.row{display:grid;gap:22px;padding:22px 44px 0}.r1{grid-template-columns:1.1fr 1fr}.r2{grid-template-columns:repeat(3,1fr)}
+.card{background:#f1f4f7;border-radius:12px;padding:16px 18px}.card h2{margin:0 0 6px;font-size:24px;color:#12324a}
+.card img{width:100%;display:block;border-radius:6px;background:#fff}
+.num{font-size:44px;font-weight:800;color:#d9480f;line-height:1}.small{font-size:17px;color:#55626f}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}.step{background:#fff;border-radius:8px;padding:10px 12px;font-size:18px}
+.step b{display:block;color:#d9480f}.q li{margin-bottom:6px}
+.foot{padding:16px 44px 24px;font-size:16px;color:#55626f}
+</style></head><body>
+<div class="top"><h1>Where does <i>Macoma balthica</i> live on the Wadden Sea mudflats &mdash; and does that carry over?</h1>
+<p>Species distribution modelling on the open SIBES survey (NIOZ), 4,100 stations per year, 2009&ndash;2022 &middot; R, sdm package</p></div>
+<div class="row r1">
+ <div class="card"><h2>Presence and true absence, 2015 (2,028 present, 2,110 absent)</h2><img src="../outputs/fig1_map.png"></div>
+ <div class="card"><h2>How I approached it</h2>
+  <div class="steps">
+   <div class="step"><b>1 Look</b>Prevalence by grain size, mud, elevation</div>
+   <div class="step"><b>2 Model</b>GLM, RF, BRT on elevation + grain size</div>
+   <div class="step"><b>3 Stress-test</b>Leave one tidal basin out; train on early years, test on later</div>
+   <div class="step"><b>4 Ask why</b>Where it fails shows what is missing</div>
+  </div>
+  <div class="facts">
+   <div><div class="num">49%</div><div class="small">of 2015 stations had the species</div></div>
+   <div><div class="num">0.71</div><div class="small">AUC, basin held out (GLM, BRT)</div></div>
+   <div><div class="num">0.71&ndash;0.72</div><div class="small">AUC, later years from earlier ones</div></div>
+  </div>
+  <p style="margin:14px 0 0"><b>Habitat:</b> grain size 100&ndash;140 &micro;m and 1.5&ndash;2.25 m above LAT (prevalence ~76&ndash;81%); elevation is the strongest predictor.</p>
+ </div>
+</div>
+<div class="row r2">
+ <div class="card"><h2>Works across most basins&hellip;</h2><img src="../outputs/fig8_lobo_auc.png"><p class="small" style="margin:8px 0 0">&hellip;but fails in the Ems-Dollard estuary (AUC 0.43&ndash;0.58). Sediment and elevation cannot represent salinity.</p></div>
+ <div class="card"><h2>Good years and bad years</h2><img src="../outputs/fig9_prevalence_by_year.png"><p class="small" style="margin:8px 0 0">Prevalence 31% (2009) &rarr; 58% (2013&ndash;14) &rarr; 34% (2017). Same curve on core grid stations, so not a sampling artefact.</p></div>
+ <div class="card"><h2>The model ranks well, but misses the swings</h2><img src="../outputs/fig11_temporal_transfer.png"><p class="small" style="margin:8px 0 0">Predicted prevalence stays flat (~0.47) while observed varies 0.33&ndash;0.51: year-to-year drivers are not in the model.</p></div>
+</div>
+<div class="row"><div class="card q"><h2>Next questions</h2><ol style="margin:4px 0 0;padding-left:24px">
+<li>Which year-varying drivers (recruitment, winter temperature, predation) explain good and bad years?</li>
+<li>Does adding salinity restore transfer to the Ems-Dollard?</li>
+<li>Is the species less concentrated on its preferred habitat in good years? Test with a null model first, since part of the pattern (r = &minus;0.70) comes from the measure itself.</li></ol></div></div>
+<div class="foot">Data: SIBES, NIOZ, CC BY 4.0 (doi 10.25850/nioz/7b.b.ug); elevation EMODnet DTM 2024 (single grid, not year-matched). Single species; work in progress. Code written with an AI coding assistant. Mitra Naeimi &middot; github.com/mitranaimi/wadden-macoma-sdm</div>
+</body></html>

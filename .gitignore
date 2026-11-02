@@ -1,0 +1,9 @@
+data/
+*.rds
+*.log
+.Rhistory
+.RData
+.Rproj.user/
+papers/
+R_Code/sibes.R
+HANDOFF.md

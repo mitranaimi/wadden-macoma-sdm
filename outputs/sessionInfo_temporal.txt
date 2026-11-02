@@ -1,0 +1,36 @@
+R version 4.6.1 (2026-06-24)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: Asia/Tehran
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+ [1] rpart_4.1.27         randomForest_4.7-1.2 RSNNS_0.4-18        
+ [4] Rcpp_1.1.2           maxnet_0.1.4         earth_5.3.6         
+ [7] plotmo_3.7.1         plotrix_3.8-14       Formula_1.2-6       
+[10] glmnet_5.2           Matrix_1.7-6         mgcv_1.9-4          
+[13] nlme_3.1-171         mda_0.5-5            class_7.3-24        
+[16] tree_1.0-48          gbm_2.3.1            dismo_1.3-16        
+[19] raster_3.6-32        sp_2.2-4             sdm_1.2-59          
+[22] terra_1.9-50        
+
+loaded via a namespace (and not attached):
+ [1] grid_4.6.1       foreach_1.5.2    compiler_4.6.1   codetools_0.2-20
+ [5] lattice_0.23-1   parallel_4.6.1   splines_4.6.1    shape_1.4.6.1   
+ [9] tools_4.6.1      iterators_1.0.14 survival_3.8-12 

@@ -1,0 +1,4 @@
+"method","AUC_randomCV","TSS_randomCV","AUC_mean","TSS_mean","AUC_weighted","TSS_weighted"
+"brt",0.778,0.441,0.708,0.355,0.755,0.415
+"glm",0.746,0.418,0.711,0.372,0.756,0.419
+"rf",0.736,0.385,0.657,0.296,0.691,0.329

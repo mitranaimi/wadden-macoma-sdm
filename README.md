@@ -141,6 +141,44 @@ Models (GLM, RF, BRT) were trained on 2009–2014 (23,176 records) and tested on
   driven by something not in the model (for example recruitment success, winter temperature or
   predation).
 
+## Presence versus abundance and biomass (`R_Code/04_macoma_abundance.R`)
+
+The SIBES group has shown that presence–absence of macrozoobenthos does not generally predict abundance and
+biomass (Bijleveld et al. 2018, *Sci. Rep.* 8). With the same two predictors (grain size, elevation) and the 2015
+stations, I asked how far this holds for *M. balthica*. Four questions, each answered with random forest and with a
+GLM (quadratic terms): (A) presence; (B) the amount (log abundance or log biomass) at occupied stations; (C) density over
+all stations from a two-part model, P(present) × expected amount; (D) does the predicted **probability of presence**
+alone rank stations by abundance and biomass? Validation: random 5-fold CV and leave-one-basin-out (pooled held-out
+predictions). Rank correlations are Spearman's ρ.
+
+| Result (random CV / leave-one-basin-out, pooled) | Random forest | GLM |
+|---|---|---|
+| (A) Presence, AUC | 0.73 / 0.70 | 0.75 / 0.73 |
+| Abundance, all stations: ρ with P(present) | 0.46 / 0.41 | 0.51 / 0.47 |
+| Abundance, all stations: ρ with two-part model | 0.50 / 0.45 | 0.49 / 0.48 |
+| (B) Abundance, occupied stations only: ρ with amount model | 0.40 / 0.36 | 0.45 / 0.43 |
+| Abundance, occupied stations only: ρ with P(present) | 0.38 / 0.35 | 0.45 / 0.43 |
+| Biomass, all stations: ρ with P(present) | 0.40 / 0.34 | 0.42 / 0.38 |
+| (B) Biomass, occupied stations only: ρ with amount model | 0.14 / 0.03 | 0.20 / 0.00 |
+
+![Presence probability and abundance or biomass](outputs/fig12_presence_vs_abundance.png)
+
+* **Presence ranks abundance moderately and biomass less well.** At all stations ρ is about 0.4–0.5 for abundance and
+  0.35–0.4 for biomass. A large part of this simply comes from separating empty from occupied stations.
+* **Among occupied stations the picture is weaker.** Abundance is ranked moderately (ρ ≈ 0.4), but a model built for
+  abundance is no better than the presence probability itself (GLM 0.43 vs 0.43 on held-out basins). Biomass at
+  occupied stations is hardly predictable from grain size and elevation (ρ ≤ 0.2, about 0 on held-out basins).
+* **The amount models explain little.** R² on the log scale is 0.13–0.16 for abundance with random CV, and when
+  basins are held out the per-basin R² is on average below zero, i.e. worse than predicting the mean.
+* **It fails where presence fails.** In Dollard and Upper Ems the rank correlation with abundance is negative
+  (`outputs/fig13_auc_vs_abundance_by_basin.png`); the GLM again transfers at least as well as the random forest.
+* This agrees with the group's message, but with two predictors, one species and one year it is not a test of it.
+
+Caveats: the amount models use only occupied stations with biomass above zero; abundance is very skewed (median 115,
+mean 247, maximum 9,008 individuals per m² at occupied stations), so a few dense stations matter and ranks are used;
+counts come from small cores and are noisy; elevation is from 2024 (see Limitations); the back-transformation of the
+log models uses a smearing factor. Tables: `outputs/abundance_summary.csv`, `outputs/abundance_lobo_basins.csv`.
+
 ## Interpretation (hypotheses, not tested here)
 
 * Elevation is a proxy for emersion time. Low flats are submerged longer and the highest flats are dry
@@ -166,7 +204,7 @@ Models (GLM, RF, BRT) were trained on 2009–2014 (23,176 records) and tested on
 1. **Drivers of good and bad years:** add year-varying covariates (e.g. winter temperature, recruitment) to explain the fluctuations in prevalence.
 2. **Salinity:** add a salinity or estuarine-gradient variable and test whether transfer to the Ems-Dollard improves.
 3. **Year-matched elevation:** use Rijkswaterstaat *vaklodingen* (20 m, repeated surveys) instead of a single 2024 grid.
-4. **Abundance and biomass:** model density (`abundance_m2`, `afdm_m2`), not only presence.
+4. **Abundance and biomass:** a first comparison is done above (two predictors, one species, one year); next: more predictors and years, other species, and the community.
 5. **Other species:** the script takes the species id and year as parameters.
 6. **Null model** for the link between prevalence and niche position (randomly reassigning presences within each year at the observed prevalence).
 
@@ -198,6 +236,7 @@ Then, from the project folder:
 ```bash
 Rscript R_Code/01_macoma_2015.R
 Rscript R_Code/02_macoma_temporal.R
+Rscript R_Code/04_macoma_abundance.R   # presence versus abundance and biomass (needs randomForest, about 4 minutes)
 ```
 
 R 4.6 with `sdm`, `terra`, `usdm`, `randomForest` and `gbm`. Each script takes about 5–10 minutes.

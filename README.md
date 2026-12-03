@@ -143,9 +143,10 @@ Models (GLM, RF, BRT) were trained on 2009–2014 (23,176 records) and tested on
 
 ## Presence versus abundance and biomass (`R_Code/04_macoma_abundance.R`)
 
-The SIBES group has shown that presence–absence of macrozoobenthos does not generally predict abundance and
-biomass (Bijleveld et al. 2018, *Sci. Rep.* 8). With the same two predictors (grain size, elevation) and the 2015
-stations, I asked how far this holds for *M. balthica*. Four questions, each answered with random forest and with a
+The SIBES group has shown that occupancy of macrozoobenthos species does not generally predict their abundance and
+biomass (Bijleveld et al. 2018, *Sci. Rep.* 8; 16 species, compared at aggregated scales: years and basins). I ask a related
+but different, station-level question for one species: with the same two predictors (grain size, elevation) and the 2015
+stations, how far does a presence model also predict abundance and biomass of *M. balthica*? Four questions, each answered with random forest and with a
 GLM (quadratic terms): (A) presence; (B) the amount (log abundance or log biomass) at occupied stations; (C) density over
 all stations from a two-part model, P(present) × expected amount; (D) does the predicted **probability of presence**
 alone rank stations by abundance and biomass? Validation: random 5-fold CV and leave-one-basin-out (pooled held-out
@@ -172,12 +173,15 @@ predictions). Rank correlations are Spearman's ρ.
   basins are held out the per-basin R² is on average below zero, i.e. worse than predicting the mean.
 * **It fails where presence fails.** In Dollard and Upper Ems the rank correlation with abundance is negative
   (`outputs/fig13_auc_vs_abundance_by_basin.png`); the GLM again transfers at least as well as the random forest.
-* This agrees with the group's message, but with two predictors, one species and one year it is not a test of it.
+* This is in line with the group's message that occupancy predicts abundance only partly and biomass worse, but the scale differs
+  (stations, not yearly or basin means) and with two predictors, one species and one year it is not a test of their result.
 
 Caveats: the amount models use only occupied stations with biomass above zero; abundance is very skewed (median 115,
 mean 247, maximum 9,008 individuals per m² at occupied stations), so a few dense stations matter and ranks are used;
 counts come from small cores and are noisy; elevation is from 2024 (see Limitations); the back-transformation of the
 log models uses a smearing factor. Tables: `outputs/abundance_summary.csv`, `outputs/abundance_lobo_basins.csv`.
+
+Reading notes and a roadmap of what I would do next: [`docs/READING_NOTES.md`](docs/READING_NOTES.md), [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Interpretation (hypotheses, not tested here)
 
@@ -188,6 +192,7 @@ log models uses a smearing factor. Tables: `outputs/abundance_summary.csv`, `out
 
 ## Limitations
 
+* **2017 and 2018** were sampled but, according to the SIBES data paper, not processed in the laboratory at the time (lack of funding) and processed years later. Both years are complete in the data I used (about 99 % of samples have biota records), but 2017 has the lowest mean number of taxa per sample (6.5) and the lowest total abundance of 2009–2022, and 2018 is among the highest (8.5 taxa), so I read the 2017 dip and the 2018 rise with caution; they may be partly real (weak and then strong recruitment) and partly an effect of late processing.
 * The spatial model and the basin test use one year (2015) only.
 * **Elevation is from 2024**, while the survey is from 2015; flats and channels move, so some stations
   may have a different elevation today. The grid (~115 m) is coarse near channels: 2.4 % of stations

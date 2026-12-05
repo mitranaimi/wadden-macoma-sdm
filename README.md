@@ -101,7 +101,7 @@ To separate real change from changes in where samples were taken, prevalence was
 
 ![Annual prevalence](outputs/fig9_prevalence_by_year.png)
 
-* Prevalence rose from **31 % in 2009 to 58 % in 2013–2014**, fell to **34 % in 2017**, and fluctuated
+* Prevalence rose from **30 % in 2009 to 58 % in 2013–2014**, fell to **33 % in 2017**, and fluctuated
   between 40 % and 51 % afterwards.
 * All samples and core grid stations give almost the same curve, so the changes are not an artefact of
   the sampling design. The 2020 value (half grid) is in line with the other years.

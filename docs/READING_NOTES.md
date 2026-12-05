@@ -18,7 +18,7 @@ the help of an AI assistant, like the code. They are short on purpose and only s
 * **Good and bad years.** Recruitment is synchronous across the Wadden Sea, so I should expect a *shared* year effect
   across basins, which a model that only sees sediment and elevation cannot represent. This supports adding year
   effects and a recruitment proxy (see `ROADMAP.md`).
-* **Runs, not jumps.** Stock changes are described as long runs up or down, which fits the rise from 31 % (2009) to
+* **Runs, not jumps.** Stock changes are described as long runs up or down, which fits the rise from 30 % (2009) to
   58 % (2013–14) and the later fall in my prevalence curve, and suggests using the previous year as a predictor.
 
 ## Not read yet

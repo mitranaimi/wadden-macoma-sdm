@@ -1,0 +1,2 @@
+Schoener_D 0.828
+Spearman_r 0.526

@@ -1,0 +1,8 @@
+"algo","validation.AUCroc","validation.BOYCE","validation.TSS"
+"ANN",0.641,0.627,0.145
+"GAM",0.711,0.676,0.246
+"GBM",0.714,0.644,0.237
+"GLM",0.71,0.698,0.194
+"MAXNET",0.72,0.777,0.228
+"RF",0.649,0.654,0.209
+"XGBOOST",0.697,0.728,0.239

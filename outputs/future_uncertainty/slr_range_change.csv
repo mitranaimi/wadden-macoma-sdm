@@ -1,0 +1,3 @@
+"scenario","suitable_now","suitable_future","lost","gained","stable","pct_lost","pct_gained","pct_change","median_cv","pct_stations_extrapolated"
+"low (+0.25 m)",1844,1356,495,7,1349,26.8,0.4,-26.5,0.241,0
+"high (+0.8 m)",1844,425,1438,19,406,78,1,-77,0.404,0

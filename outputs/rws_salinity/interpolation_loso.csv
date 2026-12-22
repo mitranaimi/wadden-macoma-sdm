@@ -1,0 +1,4 @@
+"method","RMSE","bias"
+"Copernicus only",5.86,4.56
+"IDW of stations",3.75,-0.07
+"hybrid",3.39,-0.01

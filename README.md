@@ -183,12 +183,55 @@ log models uses a smearing factor. Tables: `outputs/abundance_summary.csv`, `out
 
 Reading notes and a roadmap of what I would do next: [`docs/READING_NOTES.md`](docs/READING_NOTES.md), [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
+## Ensemble models with biomod2 and measured salinity (`R_Code/05`–`09`)
+
+To learn the workflow used in recent SDM studies at Sapienza (Mancini et al. 2025, *J. Biogeogr.* 52: e70037;
+Marcolin et al. 2025, *J. Biogeogr.* 52: e70019; Dragonetti et al. 2026, *Conserv. Biol.* 40: e70339), I repeated
+the 2015 analysis with it: predictors chosen from the biology of the species (`docs/VARIABLE_SELECTION.md`),
+VIF < 3, an ensemble of six to seven algorithms in `biomod2`, the 12 tidal basins as spatial blocks, TSS and the
+Boyce index, MESS for extrapolation, and the ensemble median with its coefficient of variation as uncertainty.
+This is a learning exercise on one species and one data set, not a new method. Details of each run are in
+`docs/BIOMOD2_RUN1.md` to `RUN5.md`.
+
+**Main results**
+
+* **Filter models on held-out data.** Random forest reached TSS 0.98 on the training data but 0.21 on held-out
+  basins; a filter on training scores keeps exactly the models that overfit. Ensemble weights were therefore taken
+  from the other held-out basins only.
+* **Salinity explains part of the Ems failure, if it is measured at the right scale.** Salinity from a 7-km ocean
+  model (Copernicus Marine) gave mixed results. Rijkswaterstaat station measurements (2009–2022; Dollard 15,
+  Ems 21 vs 28 in the ocean model) interpolated as a correction of the model (leave-one-station-out RMSE 3.4
+  vs 5.9 for the model alone) improved transfer mainly in the Ems basins:
+
+| Predictors | AUC, 12 held-out basins | AUC, 3 Ems basins | AUC, years 2015–2022 (trained on 2009–2014), Ems basins |
+|---|---|---|---|
+| Elevation + grain size | 0.707 | 0.550 | 0.623 |
+| + salinity, 7-km model | 0.725 | 0.593 | 0.652 |
+| + salinity, stations + model | **0.733** | **0.635** | **0.664** |
+
+  Dollard improved from 0.50 to 0.66 and Lower Ems from 0.67 to 0.73; **Upper Ems stays at chance level**
+  (0.51), so salinity is part of the explanation, not all of it.
+* **MESS:** with elevation, grain size and model salinity the Ems failure is not an extrapolation problem (0 % of
+  Upper Ems stations outside the training range); with measured salinity the Dollard is (73 %), since it is the
+  only basin that fresh.
+* **A projection that can be checked.** A model trained on 2009–2011 and projected to 2020–2022 got the direction
+  of change per basin partly right (Spearman r = 0.64) but its size several times too small (Dollard: observed
+  −28 points, projected −1.5). Such projections describe changes in habitat suitability, not in occupancy.
+* **Sea-level-rise scenarios** (+0.25 m and +0.80 m, illustrative, no sediment accretion) remove 26 % and 77 % of
+  the stations predicted suitable, because of the hump-shaped elevation response. A worst case for a static flat,
+  not a forecast.
+* **Naive versus expert-informed variables** (after Mancini et al. 2025): automatically selected variables from
+  the 7-km model did not transfer (AUC 0.53 vs 0.73), but in this design variable choice and resolution are
+  confounded (`docs/BIOMOD2_RUN3.md`).
+
 ## Interpretation (hypotheses, not tested here)
 
 * Elevation is a proxy for emersion time. Low flats are submerged longer and the highest flats are dry
   longer; either may be less suitable for *M. balthica*.
 * The Ems-Dollard is an estuary with lower and more variable salinity. A model that knows only sediment
-  and elevation cannot represent this, which may explain the failure to transfer there.
+  and elevation cannot represent this, which may explain the failure to transfer there (partly confirmed by
+  the measured-salinity runs above; Upper Ems remains unexplained, possibly turbidity, fine-sediment dynamics
+  or harbour activity).
 
 ## Limitations
 
@@ -207,7 +250,8 @@ Reading notes and a roadmap of what I would do next: [`docs/READING_NOTES.md`](d
 ## Next steps
 
 1. **Drivers of good and bad years:** add year-varying covariates (e.g. winter temperature, recruitment) to explain the fluctuations in prevalence.
-2. **Salinity:** add a salinity or estuarine-gradient variable and test whether transfer to the Ems-Dollard improves.
+2. **Salinity:** done with Rijkswaterstaat stations (see above); next, interpolation along water rather than in
+   straight lines, and turbidity for the upper Ems.
 3. **Year-matched elevation:** use Rijkswaterstaat *vaklodingen* (20 m, repeated surveys) instead of a single 2024 grid.
 4. **Abundance and biomass:** a first comparison is done above (two predictors, one species, one year); next: more predictors and years, other species, and the community.
 5. **Other species:** the script takes the species id and year as parameters.
@@ -244,6 +288,26 @@ Rscript R_Code/02_macoma_temporal.R
 Rscript R_Code/04_macoma_abundance.R   # presence versus abundance and biomass (needs randomForest, about 4 minutes)
 ```
 
+The biomod2 runs (`biomod2` 4.3, 5–30 minutes each) need two more data sets in `data/env/`:
+
+```bash
+# Copernicus Marine (free account; https://pypi.org/project/copernicusmarine/), monthly surface salinity 2009-2022
+copernicusmarine subset --dataset-id cmems_mod_nws_phy-s_my_7km-3D_P1M-m --variable so \
+  --minimum-longitude 4.7 --maximum-longitude 7.3 --minimum-latitude 52.85 --maximum-latitude 53.6 \
+  --start-datetime 2009-01-01 --end-datetime 2022-12-31 --minimum-depth 0 --maximum-depth 1 \
+  --output-directory data/env --output-filename cmems_salinity_wadden_2009_2022.nc
+# (same command with cmems_mod_nws_phy-t_my_7km-3D_P1M-m, --variable thetao, for temperature)
+python3 R_Code/download_rws_salinity.py   # Rijkswaterstaat station salinity, no account needed
+```
+
+```bash
+Rscript R_Code/05_biomod2_ensemble.R      # ensemble, leave-one-basin-out
+Rscript R_Code/06_biomod2_salinity.R      # + salinity from the 7-km model, spatial and temporal tests
+Rscript R_Code/07_naive_vs_expert.R       # naive vs expert-informed variables
+Rscript R_Code/08_future_and_uncertainty.R  # median + CV, MESS, sea-level scenarios, 2009-11 -> 2020-22
+Rscript R_Code/09_rws_salinity.R          # measured salinity (Rijkswaterstaat)
+```
+
 R 4.6 with `sdm`, `terra`, `usdm`, `randomForest` and `gbm`. Each script takes about 5–10 minutes.
 
 ## Data sources and licences
@@ -254,6 +318,10 @@ R 4.6 with `sdm`, `terra`, `usdm`, `randomForest` and `gbm`. Each script takes a
   <https://doi.org/10.1038/s41597-025-04540-9>
 * EMODnet Bathymetry Consortium: EMODnet Digital Bathymetry (DTM 2024), accessed through
   EMODnet ERDDAP (`bathymetry_dtm_2024`).
+* E.U. Copernicus Marine Service: North-West European Shelf physics reanalysis
+  (NWSHELF_MULTIYEAR_PHY_004_009), <https://doi.org/10.48670/moi-00059>.
+* Rijkswaterstaat: water-quality monitoring (salinity, SALNTT), Waterwebservices DDAPI 2.0, open data.
+* Thuiller, W. et al. biomod2: Ensemble platform for species distribution modeling. R package.
 * Naimi, B. & Araújo, M. B. (2016). sdm: a reproducible and extensible R platform for species
   distribution modelling. *Ecography*, 39, 368–375.
 

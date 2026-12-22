@@ -1,0 +1,3 @@
+"set","AUC_ems_all_test_years","AUC_other_basins"
+"noSal",0.642,0.759
+"withSal",0.651,0.748

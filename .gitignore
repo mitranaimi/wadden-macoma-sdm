@@ -7,3 +7,17 @@ data/
 papers/
 R_Code/sibes.R
 HANDOFF.md
+# biomod2 model folders (large, rebuilt by the scripts)
+Macoma/
+Mac2015/
+MacEarly/
+noSal/
+withSal/
+TnoSal/
+TwithSal/
+naive/
+expert/
+rws.*/
+Tcmems/
+Thybrid/
+R_Code/__pycache__/

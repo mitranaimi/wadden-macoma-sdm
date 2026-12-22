@@ -1,0 +1,4 @@
+"set","AUC_all_test","AUC_ems","AUC_others"
+"noSal",0.73,0.623,0.758
+"cmems",0.738,0.652,0.749
+"hybrid",0.746,0.664,0.757
